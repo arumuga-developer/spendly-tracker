@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spendly — Personal Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">₹</div>
+        <div>
+          <h1>Spendly</h1>
+          <p class="subtitle">Minimal cashflow &amp; expense studio</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="month-picker" id="month-picker">
+  <button type="button" class="month-trigger" id="month-trigger" aria-expanded="false" aria-haspopup="dialog">
+    <span id="month-label">December 2026</span>
+    <span class="chev" aria-hidden="true">▾</span>
+  </button>
+
+  <div class="month-popover" id="month-popover" role="dialog" aria-label="Select month" hidden>
+    <div class="month-year-bar">
+      <button type="button" class="year-btn" id="year-prev" aria-label="Previous year">‹</button>
+      <strong id="picker-year">2026</strong>
+      <button type="button" class="year-btn" id="year-next" aria-label="Next year">›</button>
+    </div>
+
+    <div class="month-grid" id="month-grid"></div>
+
+    <div class="month-footer">
+      <button type="button" class="link-btn" id="month-clear">All months</button>
+      <button type="button" class="link-btn accent" id="month-this">This month</button>
+    </div>
+  </div>
+</div>
+
+        <button type="button" id="export-csv" class="btn btn-ghost">Export CSV</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Summary metrics">
+      <article class="stat-card stat-hero">
+        <span class="stat-label">Total Spent</span>
+        <strong class="stat-value" id="total-spent">₹0</strong>
+        <span class="stat-meta" id="tx-count">0 transactions</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Top Category</span>
+        <strong class="stat-value stat-sm" id="top-category">—</strong>
+        <span class="stat-meta" id="top-category-amt">₹0</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Daily Average</span>
+        <strong class="stat-value stat-sm" id="daily-avg">₹0</strong>
+        <span class="stat-meta">Based on selected view</span>
+      </article>
+    </section>
+        <section class="grid-2">
+      <article class="panel budget-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Monthly Budget</h2>
+            <p class="panel-sub" id="budget-status">No limit set for this month</p>
+          </div>
+          <div class="budget-edit">
+            <input type="number" id="budget-input" class="input-compact budget-input" placeholder="Limit ₹" min="0" step="100" />
+            <button type="button" id="budget-save" class="btn btn-ghost">Set</button>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-bar-wrap">
+          <div class="progress-fill" id="budget-fill"></div>
+        </div>
+
+        <div class="budget-meta">
+          <span id="budget-spent">Spent: ₹0</span>
+          <span id="budget-remaining">Remaining: —</span>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Category Breakdown</h2>
+            <p class="panel-sub">Donut share in selected view</p>
+          </div>
+        </div>
+
+        <div class="donut-layout">
+          <div class="donut-wrap">
+            <svg id="donut-svg" viewBox="0 0 140 140" class="donut-svg" aria-label="Category donut chart">
+              <circle class="donut-track" cx="70" cy="70" r="50" />
+              <g id="donut-segments"></g>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label">Total</span>
+              <strong id="donut-total">₹0</strong>
+            </div>
+          </div>
+          <ul id="donut-legend" class="donut-legend"></ul>
+        </div>
+      </article>
+    </section>
+
+
+    <section class="panel">
+      <form id="expense-form" class="expense-form">
+        <div class="field">
+          <label for="title">Description</label>
+          <input type="text" id="title" placeholder="Filter coffee, metro pass, electricity..." required />
+        </div>
+        <div class="field">
+          <label for="amount">Amount (₹)</label>
+          <input type="number" id="amount" placeholder="0" min="1" step="0.01" required />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Add Entry</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Recent Activity</h2>
+        <div class="filters">
+          <input type="search" id="search" class="input-compact" placeholder="Search items..." />
+          <select id="category-filter" class="input-compact" aria-label="Filter by category">
+            <option value="ALL">All categories</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="expense-list" class="expense-list"></ul>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No expenses match this view yet.</p>
+        <span>Add your first transaction above to start tracking.</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
